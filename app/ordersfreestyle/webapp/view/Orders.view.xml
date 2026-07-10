@@ -1,0 +1,209 @@
+<mvc:View
+    controllerName="company.sales.ordersfreestyle.controller.Orders"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:fb="sap.ui.comp.filterbar">
+
+    <Page
+        id="page"
+        title="{i18n>pageTitle}">
+
+        <content>
+
+            <fb:FilterBar
+                id="filterBar"
+                search=".onSearch">
+
+                <fb:filterGroupItems>
+
+                    <fb:FilterGroupItem
+                        name="number"
+                        label="{i18n>filterNumber}"
+                        groupName="Basic"
+                        visibleInFilterBar="true">
+
+                        <fb:control>
+                            <Input id="numberInput"/>
+                        </fb:control>
+
+                    </fb:FilterGroupItem>
+
+
+                    <fb:FilterGroupItem
+                        name="currency"
+                        label="{i18n>filterCurrency}"
+                        groupName="Basic"
+                        visibleInFilterBar="true">
+
+                        <fb:control>
+                            <Input id="currencyInput"/>
+                        </fb:control>
+
+                    </fb:FilterGroupItem>
+
+
+                    <fb:FilterGroupItem
+                        name="status"
+                        label="{i18n>filterStatus}"
+                        groupName="Basic"
+                        visibleInFilterBar="true">
+
+                        <fb:control>
+                            <Select id="statusSelect"/>
+                        </fb:control>
+
+                    </fb:FilterGroupItem>
+
+
+                    <fb:FilterGroupItem
+                        name="customer"
+                        label="{i18n>filterCustomer}"
+                        groupName="Basic"
+                        visibleInFilterBar="true">
+
+                        <fb:control>
+                            <Input id="customerInput"/>
+                        </fb:control>
+
+                    </fb:FilterGroupItem>
+
+
+                    <fb:FilterGroupItem
+                        name="totalAmount"
+                        label="{i18n>filterTotalAmount}"
+                        groupName="Basic"
+                        visibleInFilterBar="true">
+
+                        <fb:control>
+                            <Input
+                                id="totalAmountInput"
+                                type="Number"/>
+                        </fb:control>
+
+                    </fb:FilterGroupItem>
+
+
+                    <fb:FilterGroupItem
+                        name="requestedDeliveryDate"
+                        label="{i18n>filterRequestedDeliveryDate}"
+                        groupName="Basic"
+                        visibleInFilterBar="true">
+
+                        <fb:control>
+                            <DatePicker id="requestedDeliveryDateInput"/>
+                        </fb:control>
+
+                    </fb:FilterGroupItem>
+
+
+                    <fb:FilterGroupItem
+                        name="deliveryDate"
+                        label="{i18n>filterDeliveryDate}"
+                        groupName="Basic"
+                        visibleInFilterBar="true">
+
+                        <fb:control>
+                            <DatePicker id="deliveryDateInput"/>
+                        </fb:control>
+
+                    </fb:FilterGroupItem>
+
+
+                    <fb:FilterGroupItem
+                        name="shippingAddress"
+                        label="{i18n>filterShippingAddress}"
+                        groupName="Basic"
+                        visibleInFilterBar="true">
+
+                        <fb:control>
+                            <Input id="shippingAddressInput"/>
+                        </fb:control>
+
+                    </fb:FilterGroupItem>
+
+                </fb:filterGroupItems>
+
+            </fb:FilterBar>
+
+
+            <Table
+                id="ordersTable"
+                items="{
+                    path:'/Orders',
+                    parameters:{
+                        $expand:'customer,status'
+                    }
+                }">
+
+                <columns>
+
+                    <Column>
+                        <Text text="{i18n>columnNumber}"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="{i18n>columnStatus}"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="{i18n>columnCustomer}"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="{i18n>columnTotalAmount}"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="{i18n>columnCurrency}"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="{i18n>columnRequestedDeliveryDate}"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="{i18n>columnDeliveryDate}"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="{i18n>columnShippingAddress}"/>
+                    </Column>
+
+                </columns>
+
+
+                <items>
+
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <Text text="{number}"/>
+
+                            <Text text="{status/name}"/>
+
+                            <Text text="{customer/firstName}"/>
+
+                            <Text text="{totalAmount}"/>
+
+                            <Text text="{currency}"/>
+
+                            <Text text="{requestedDeliveryDate}"/>
+
+                            <Text text="{deliveryDate}"/>
+
+                            <Text text="{shippingAddress}"/>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

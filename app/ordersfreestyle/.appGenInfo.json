@@ -1,0 +1,23 @@
+{
+  "generationParameters": {
+    "generationDate": "Fri Jul 10 2026 11:34:07 GMT+0300 (Moscow Standard Time)",
+    "generatorPlatform": "Visual Studio Code",
+    "serviceType": "Local CAP",
+    "metadataFilename": "",
+    "serviceUrl": "http://localhost:4004/odata/v4/order/",
+    "appName": "ordersfreestyle",
+    "appTitle": "Orders",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "company.sales",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.150.0",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": false,
+    "generatorVersion": "1.27.0",
+    "template": "Basic V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated app, start your CAP project:  and navigate to the following location in your browser:\n\nhttp://localhost:4004/company.sales.ordersfreestyle/index.html"
+  }
+}
